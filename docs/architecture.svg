@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img" aria-labelledby="t d">
+  <title id="t">Architecture de DramIA</title>
+  <desc id="d">Deux applications, le Studio (back-office) et le site public, lisent et écrivent les données via les hooks RTK Query, qui appellent la fausse API MSW. Une mutation du Studio invalide un tag, et le site public se recharge. Le catalogue du Studio a d'abord été écrit en Redux-Saga, puis migré. Le lecteur envoie sa progression au playerSlice ; un listener middleware la sauvegarde dans localStorage. GitLab CI vérifie puis déploie.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#A6A6B3"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF5C85"/>
+    </marker>
+    <style>
+      text { font-family: Manrope, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+      .h { font-size: 22px; font-weight: 800; fill: #FFFFFF; }
+      .col { font-size: 15px; font-weight: 800; fill: #FFFFFF; letter-spacing: .3px; }
+      .colsub { font-size: 12px; font-weight: 600; fill: #A6A6B3; }
+      .grp { font-size: 11px; font-weight: 800; fill: #FF5C85; letter-spacing: 1px; }
+      .bt { font-size: 14px; font-weight: 800; fill: #FFFFFF; }
+      .bs { font-size: 12px; font-weight: 500; fill: #A6A6B3; }
+      .tag { font-size: 11px; font-weight: 700; fill: #A6A6B3; }
+      .code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; fill: #D9D9E0; }
+      .lab { font-size: 12px; font-weight: 700; fill: #A6A6B3; }
+      .labr { font-size: 12px; font-weight: 700; fill: #FF5C85; }
+      .frame { fill: #17171F; stroke: #2A2A35; stroke-width: 1.5; }
+      .box { fill: #0B0B10; stroke: #2A2A35; stroke-width: 1.5; }
+      .key { fill: #0B0B10; stroke: #E0245E; stroke-width: 2; }
+      .old { fill: #0B0B10; stroke: #5C5C6B; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .ln { stroke: #A6A6B3; stroke-width: 1.6; fill: none; }
+      .lr { stroke: #FF5C85; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="860" rx="18" fill="#0B0B10"/>
+
+  <!-- Titre -->
+  <text x="40" y="56" class="h">dram<tspan fill="#E0245E">IA</tspan> <tspan fill="#A6A6B3" font-weight="600" font-size="18">· architecture</tspan></text>
+  <text x="40" y="82" class="colsub">Deux applications dans un même projet Vite, sans backend : les données viennent d'une fausse API qui tourne dans le navigateur.</text>
+
+  <!-- Colonne 1 : interface -->
+  <rect x="40" y="110" width="300" height="580" rx="14" class="frame"/>
+  <text x="60" y="140" class="col">Interface</text>
+  <text x="60" y="158" class="colsub">React 19 · React Router · lazy + Suspense</text>
+
+  <text x="60" y="188" class="grp">STUDIO · MATERIAL UI</text>
+  <rect x="56" y="198" width="268" height="56" rx="10" class="box"/>
+  <text x="72" y="220" class="bt">Catalogue</text>
+  <text x="72" y="240" class="code">useGetAdminSeriesQuery</text>
+
+  <rect x="56" y="264" width="268" height="56" rx="10" class="key"/>
+  <text x="72" y="286" class="bt">Édition d'une série</text>
+  <text x="72" y="306" class="code">useActionState → updateSeries</text>
+
+  <rect x="56" y="330" width="268" height="56" rx="10" class="box"/>
+  <text x="72" y="352" class="bt">Programmation de l'accueil</text>
+  <text x="72" y="372" class="code">react-dnd → publishHomeRow</text>
+
+  <text x="60" y="420" class="grp">SITE PUBLIC · CSS</text>
+  <rect x="56" y="430" width="268" height="56" rx="10" class="box"/>
+  <text x="72" y="452" class="bt">Accueil</text>
+  <text x="72" y="472" class="code">useGetHomeQuery · createSelector</text>
+
+  <rect x="56" y="496" width="268" height="56" rx="10" class="box"/>
+  <text x="72" y="518" class="bt">Fiche série</text>
+  <text x="72" y="538" class="code">useGetSeriesQuery · usePrefetch</text>
+
+  <rect x="56" y="562" width="268" height="56" rx="10" class="box"/>
+  <text x="72" y="584" class="bt">Lecteur</text>
+  <text x="72" y="604" class="code">dispatch(progressUpdated) · ref</text>
+
+  <text x="60" y="650" class="bs">Bouton « Ma liste » : mutation optimiste</text>
+  <text x="60" y="668" class="code">useAddToWatchlistMutation</text>
+
+  <!-- Colonne 2 : store -->
+  <rect x="430" y="110" width="340" height="580" rx="14" class="frame"/>
+  <text x="450" y="140" class="col">Store</text>
+  <text x="450" y="158" class="colsub">Redux Toolkit · configureStore</text>
+
+  <rect x="446" y="176" width="308" height="246" rx="10" class="key"/>
+  <text x="462" y="200" class="bt">RTK Query · api.ts</text>
+  <text x="462" y="218" class="bs">Un seul createApi pour les deux applications</text>
+  <text x="462" y="246" class="code">getHome</text>
+  <text x="738" y="246" class="tag" text-anchor="end">fournit Home</text>
+  <text x="462" y="266" class="code">getSeries(id)</text>
+  <text x="738" y="266" class="tag" text-anchor="end">fournit Series</text>
+  <text x="462" y="286" class="code">getWatchlist</text>
+  <text x="738" y="286" class="tag" text-anchor="end">fournit Watchlist</text>
+  <text x="462" y="306" class="code">add/removeFromWatchlist</text>
+  <text x="738" y="306" class="tag" text-anchor="end">optimiste</text>
+  <text x="462" y="326" class="code">getAdminSeries(params)</text>
+  <text x="738" y="326" class="tag" text-anchor="end">fournit Series</text>
+  <text x="462" y="346" class="code">updateSeries</text>
+  <text x="738" y="346" class="tag" text-anchor="end">invalide Series</text>
+  <text x="462" y="366" class="code">publishHomeRow</text>
+  <text x="738" y="366" class="tag" text-anchor="end">invalide Home</text>
+  <text x="462" y="392" class="labr">Le Studio invalide un tag :</text>
+  <text x="462" y="409" class="bs">le site public se recharge tout seul.</text>
+
+  <rect x="446" y="436" width="308" height="56" rx="10" class="old"/>
+  <text x="462" y="458" class="bt" fill="#A6A6B3">Redux-Saga · version historique</text>
+  <text x="462" y="478" class="code">takeLatest → migré vers RTK Query</text>
+
+  <rect x="446" y="506" width="308" height="56" rx="10" class="box"/>
+  <text x="462" y="528" class="bt">playerSlice</text>
+  <text x="462" y="548" class="code">createSelector → Reprendre la lecture</text>
+
+  <line x1="600" y1="562" x2="600" y2="586" class="ln" marker-end="url(#a)"/>
+
+  <rect x="446" y="588" width="308" height="72" rx="10" class="box"/>
+  <text x="462" y="612" class="bt">Listener middleware</text>
+  <text x="462" y="632" class="bs">Sauvegarde différée de la progression</text>
+  <text x="462" y="648" class="code">cancelActiveListeners + delay</text>
+
+  <!-- Colonne 3 : fausse API -->
+  <rect x="860" y="110" width="300" height="580" rx="14" class="frame"/>
+  <text x="880" y="140" class="col">Fausse API</text>
+  <text x="880" y="158" class="colsub">MSW · service worker du navigateur</text>
+
+  <rect x="876" y="176" width="268" height="178" rx="10" class="box"/>
+  <text x="892" y="200" class="bt">Handlers MSW</text>
+  <text x="892" y="224" class="code">GET    /api/home</text>
+  <text x="892" y="242" class="code">GET    /api/series/:id</text>
+  <text x="892" y="260" class="code">GET/POST/DELETE /api/watchlist</text>
+  <text x="892" y="278" class="code">GET    /api/admin/series</text>
+  <text x="892" y="296" class="code">PATCH  /api/admin/series/:id</text>
+  <text x="892" y="314" class="code">PUT    /api/admin/home/:rowId</text>
+  <text x="892" y="338" class="bs">latence, erreurs, tri et pagination</text>
+
+  <rect x="876" y="378" width="268" height="60" rx="10" class="box"/>
+  <text x="892" y="402" class="bt">Données mock</text>
+  <text x="892" y="422" class="code">séries, épisodes, rangées</text>
+  <line x1="1010" y1="354" x2="1010" y2="376" class="ln" marker-start="url(#a)"/>
+
+  <rect x="876" y="588" width="268" height="72" rx="10" class="box"/>
+  <text x="892" y="612" class="bt">localStorage</text>
+  <text x="892" y="632" class="bs">Progression des épisodes,</text>
+  <text x="892" y="648" class="bs">conservée après rechargement</text>
+
+  <!-- Flèches entre colonnes -->
+  <!-- Studio <-> RTK Query -->
+  <line x1="340" y1="292" x2="444" y2="292" class="lr" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="392" y="282" class="labr" text-anchor="middle">hooks</text>
+  <!-- Site public <-> RTK Query -->
+  <path d="M340 458 L384 458 L384 404 L444 404" class="lr" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="392" y="440" class="labr">hooks</text>
+
+  <!-- Lecteur -> playerSlice -->
+  <path d="M324 590 L410 590 L410 534 L444 534" class="ln" marker-end="url(#a)"/>
+  <text x="344" y="608" class="lab">dispatch</text>
+
+  <!-- RTK Query <-> MSW -->
+  <line x1="770" y1="230" x2="858" y2="230" class="lr" marker-end="url(#ar)"/>
+  <text x="815" y="220" class="labr" text-anchor="middle">fetch</text>
+  <line x1="860" y1="262" x2="772" y2="262" class="ln" marker-end="url(#a)"/>
+  <text x="815" y="282" class="lab" text-anchor="middle">JSON</text>
+
+  <!-- listener -> localStorage -->
+  <line x1="754" y1="624" x2="874" y2="624" class="ln" marker-end="url(#a)"/>
+  <text x="815" y="614" class="lab" text-anchor="middle">écrit</text>
+  <path d="M960 588 L960 534 L756 534" class="ln" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="970" y="556" class="lab">relu au</text>
+  <text x="970" y="571" class="lab">démarrage</text>
+
+  <!-- Bande CI -->
+  <rect x="40" y="720" width="1120" height="104" rx="14" class="frame"/>
+  <text x="60" y="750" class="col">Qualité et mise en ligne</text>
+
+  <rect x="60" y="766" width="200" height="40" rx="20" class="box"/>
+  <text x="160" y="791" class="bt" text-anchor="middle">git push</text>
+  <line x1="260" y1="786" x2="298" y2="786" class="ln" marker-end="url(#a)"/>
+
+  <rect x="300" y="766" width="500" height="40" rx="20" class="box"/>
+  <text x="550" y="791" class="bt" text-anchor="middle">GitLab CI : lint · types · Vitest · Cypress · build</text>
+  <line x1="800" y1="786" x2="838" y2="786" class="ln" marker-end="url(#a)"/>
+
+  <rect x="840" y="766" width="300" height="40" rx="20" fill="#E0245E"/>
+  <text x="990" y="791" class="bt" text-anchor="middle">Démo en ligne (Vercel / Netlify)</text>
+</svg>
