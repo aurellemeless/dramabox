@@ -1,0 +1,37 @@
+.layout-base {
+    display: flex;
+    width: 100%;
+    background: #F6F6F9;
+    color: #17171F;
+    font-family: Manrope, system-ui, sans-serif;
+}
+
+.left-menu {
+    height: 600px;
+    background-color: #0B0B10;
+    width: 30%;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    row-gap: 24px;
+}
+.menu{
+    display: flex;
+    flex-direction: column;
+    row-gap: 24px;
+    color: #A6A6B3;
+}
+.menu-item{
+    color: #A6A6B3;
+}
+.menu-item:hover{
+    background: #0B0B10;
+    color: #FFFFFF;
+}
+.content {
+    height: 600px;
+    background-color: #F6F6F9;
+    width: 100%;
+    padding: 24px;
+}
