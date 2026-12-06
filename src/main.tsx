@@ -12,4 +12,4 @@ worker.start({ onUnhandledFrame: 'bypass' }).then(() => {
     </StrictMode>,
   )
 
-});
+}).catch(console.error);
