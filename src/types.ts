@@ -38,6 +38,21 @@ export type HomeRow = {
     seriesIds: string[];
 }
 
+export type SeriesListParams = {
+    order:OrderType;
+    sort: SortField;
+    page: number;
+    size:number;
+    status?:PublicationStatus;
+    q?:string;
+};
+export  type SeriesListResponse = {
+    items: Series[];
+    total:number;
+    page:number;
+    size:number;
+}
+
 const ORDER = ['asc', 'desc'] as const;
 const SORT_FIELDS = ['updatedAt', 'title'] as const;
 export type SortField = (typeof SORT_FIELDS)[number];
